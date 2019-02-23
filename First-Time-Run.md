@@ -2,6 +2,7 @@
 ## Pre-Requisites
 In order to run The Wall App, you will need to have:
 * docker-compose
+* SendGrid account
 
 ## For a successful deployment of The Wall App, in your first run you have to:
 
@@ -21,3 +22,11 @@ In order to run The Wall App, you will need to have:
 8. Gracefully stop the containers with a `SIGINT` (`Ctrl + C`). Set the DEBUG variable to `False` and do step 3 again.
 9. That's it!!
 
+## SendGrid Account
+
+TheWall app makes use of the SendGrid SMTP service. It's specified [here](https://github.com/octaI/thewall-project/wiki/varsettings.env-file-format), that the SG_APIKEY environment variable requires a valid API Key that allows TheWall app to make use of SendGrid's SMTP.
+
+To get an API Key:
+1. In the `Dashboard` menu, go to `Settings -> API Keys`
+2. Create a new API Key. It should have at least full permissions for `Mail Send`
+3. Set the SG_APIKEY value in the `varsettings.env` file. **NOTE**: Be careful as SendGrid will only display this key value to you once, so save it!
