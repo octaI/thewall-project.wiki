@@ -16,6 +16,8 @@ The varsettings file enables us to tell `docker-compose` what environment variab
 
 `SG_APIKEY=<SgApikey>`
 
+```
+
 ## Variable Values
 
 `<SecretKey>` must be a 50 character string literal, randomly generated.
@@ -28,5 +30,4 @@ The varsettings file enables us to tell `docker-compose` what environment variab
 `<ClientId>` is the Client ID obtained when registering The Wall Application on the Oauth platform
 
 `<SgApikey>` is the API Key generated on the Sendgrid platform, with the required permissions stated on this wiki.
-```
 
