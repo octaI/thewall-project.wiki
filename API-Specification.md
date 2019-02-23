@@ -224,6 +224,55 @@ Get all the available comments
 
   * None: It should not fail under normal conditions
 
+## Show Comments
+Get all the available comments
+
+
+* **URL**
+/comments/
+
+* **Method**
+  * GET
+
+* **URL Params**
+
+  * None
+
+* **Data Params**
+  * None
+
+* **Success Response:**
+
+  * **Code:** 200 Success
+
+  * **Content:**  
+                 
+  ```json
+     [
+      {
+       "posted": "2019-02-20T21:49:23.276736Z",
+       "title": "TestComment",
+       "content": "This is my first comment",
+       "author_id": 6,
+       "author_name": "TestUser6",
+       "comment_id": 1
+       }
+       {
+        "posted": "2019-02-20T21:59:26.487198Z",
+        "title": "",
+        "content": "Great comment",
+        "author_id": 2,
+        "author_name": "JohnUser",
+        "comment_id": 2
+       }  
+      ]
+   ```
+ 
+* **Error Response:**
+
+  * None: It should not fail under normal conditions
+
+
 
 
 
