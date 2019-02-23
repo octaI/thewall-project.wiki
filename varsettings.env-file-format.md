@@ -4,16 +4,11 @@ The varsettings file enables us to tell `docker-compose` what environment variab
 
 ## File Format
 ```
-`SECRET_KEY=<SecretKey>`
-
-`DEBUG=<Boolean>`
-
-
-`CLIENT_ID=<ClientId>`
-
-`CLIENT_SECRET=<ClientSecret>`
-
-`SG_APIKEY=<SgApikey>`
+SECRET_KEY=<SecretKey>
+DEBUG=<Boolean>
+CLIENT_ID=<ClientId>
+CLIENT_SECRET=<ClientSecret>
+SG_APIKEY=<SgApikey>
 
 ```
 
