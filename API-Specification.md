@@ -1,3 +1,8 @@
+# General Information
+This API relies on authentication using the Oauth2 library for Django.
+All of the responses are returned in JSON format by default.
+
+
 ## Show Profile (using id)
 
 * **URL**
