@@ -1,7 +1,7 @@
 # General Information
 This API relies on authentication using the Oauth2 library for Django.
 All of the responses are returned in JSON format by default.
-
+Fields marked with (Optional) can but don't have to be included
 
 ## Show Profile (using id)
 Get the profile information of the requested id. 
@@ -100,12 +100,11 @@ to the request.
     {'username': <str: new_username>
      'password': <str: password>
      'email': <str: email>
-     'first_name': <str: firstname>
-     'last_name': <str: lastname>
+     'first_name': <str: firstname>(Optional)
+     'last_name': <str: lastname>(Optional)
      }
 
     ```
-    'first_name' & 'last_name' are OPTIONAL.
 
 * **Success Response:**
 
@@ -195,7 +194,7 @@ Get all the available comments
 
 * **Success Response:**
 
-  * **Code:** 200 Success
+  * **Code:** 200 SUCCESS
 
   * **Content:**  
                  
@@ -243,7 +242,7 @@ Get all the available comments
 
 * **Success Response:**
 
-  * **Code:** 200 Success
+  * **Code:** 200 SUCCESS
 
   * **Content:**  
                  
@@ -271,6 +270,61 @@ Get all the available comments
 * **Error Response:**
 
   * None: It should not fail under normal conditions
+
+
+## Show Comments
+Post a new comment.
+
+* **Requires Authentication**
+
+* **URL**
+/comments/
+
+* **Method**
+  * POST
+
+* **URL Params**
+
+  * None
+
+* **Data Params**
+  * 
+```json
+      {
+       "title": <str:title>(Optional),
+       "content": <str:content>,
+       "author_id": <int:user_id>,
+       }
+   ```
+
+* **Success Response:**
+
+  * **Code:** 201 CREATED
+
+  * **Content:**  
+                 
+  ```json
+      {
+       "posted": "2019-02-20T21:49:23.276736Z",
+       "title": "NewlyPostedComment",
+       "content": "I just posted this!",
+       "author_id": 6,
+       "author_name": "TestUser6",
+       "comment_id": 1
+       }
+   ```
+ 
+* **Error Response:**
+
+  *  **Code:** 401 UNAUTHORIZED
+  *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
+
+  OR
+
+    * **Code:** 403 FORBIDDEN
+    *  **Content:** `{"detail": "You do not have permission to perform this action."}`
+
+
 
 
 
