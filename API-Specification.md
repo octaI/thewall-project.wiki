@@ -1,4 +1,4 @@
-# Show Profile (using id)
+## Show Profile (using id)
 
 * **URL**
 /profile/id/:id
@@ -30,7 +30,7 @@ None
   *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
 
 
-# Show Profile (using username)
+## Show Profile (using username)
 
 * **URL**
 /profile/:username
