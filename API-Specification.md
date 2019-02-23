@@ -3,6 +3,53 @@ This API relies on authentication using the Oauth2 library for Django.
 All of the responses are returned in JSON format by default.
 Fields marked with (Optional) can but don't have to be included
 
+## Show Profiles
+Get a list of all the existing profiles
+
+* **Requires Authentication**
+
+* **URL**
+/profiles/
+
+* **Method**
+  * GET
+
+* **URL Params**
+
+  * None
+
+* **Data Params**
+  * None
+
+* **Success Response:**
+
+  * **Code:** 200 SUCCESS
+
+  * **Content:**
+ ```json
+     [{ 
+     "id": 1, 
+     "username": "Good User",
+     "email": "nicemail@domain.com", 
+     "first_name": "John", 
+     "last_name": "Doe"  
+      },
+      { 
+     "id": 2, 
+     "username": "Another User",
+     "email": "anothermail@domain.com", 
+     "first_name": "Another", 
+     "last_name": "Doe"  
+      }]
+   ```
+ 
+* **Error Response:**
+
+  * **Code:** 401 UNAUTHORIZED
+  *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
+
+
+
 ## Show Profile (using id)
 Get the profile information of the requested id. 
 
@@ -25,7 +72,17 @@ Get the profile information of the requested id.
 
   * **Code:** 200 SUCCESS
 
-  * **Content:** `{ id : 1, username : "Good User", 'email': 'nicemail@domain.com', 'first_name': John, 'last_name': Doe  }`
+  * **Content:**
+   
+  ```json
+     { 
+     "id": 1, 
+     "username": "Good User",
+     "email": "nicemail@domain.com", 
+     "first_name": "John", 
+     "last_name": "Doe"  
+      }
+   ```
  
 * **Error Response:**
 
@@ -60,7 +117,17 @@ Get the profile information that matches the requested username.
 
   * **Code:** 200 SUCCESS
 
-  * **Content:** `{ id : 1, username : "Good User", 'email': 'nicemail@domain.com', 'first_name': John, 'last_name': Doe  }`
+  * **Content:** 
+
+  ```json
+     { 
+     "id": 1, 
+     "username": "Good User",
+     "email": "nicemail@domain.com", 
+     "first_name": "John", 
+     "last_name": "Doe"  
+      }
+   ```
  
 * **Error Response:**
 
@@ -96,13 +163,13 @@ to the request.
   * username: string
 
 * **Data Params**
-  * ```
-    {'username': <str: new_username>
-     'password': <str: password>
-     'email': <str: email>
-     'first_name': <str: firstname>(Optional)
-     'last_name': <str: lastname>(Optional)
-     }
+  ```json
+          {
+          "username": "<str: new_username>",
+          "email": "<str: email>",
+          "first_name": "<str: firstname>(Optional)",
+          "last_name": "<str: lastname>(Optional)"
+          }
 
     ```
 
@@ -111,13 +178,16 @@ to the request.
   * **Code:** 202 ACCEPTED
 
   * **Content:** 
-       *            {  'id' : 1, 
-                     'username' : "Newname", 
-                     'email': 'newemail@domain.com', 
-                     'first_name': Another, 
-                     'last_name': Name  
-                     }
-                  
+                    
+  ```json
+          {
+          "id":1,
+          "username": "Changed",
+          "email": "changed@test.com",
+          "first_name": "New Name",
+          "last_name": "New Last Name"
+          }
+   ```
                    
 * **Error Response:**
 
@@ -132,6 +202,12 @@ to the request.
   OR
   * **Code:** 403 FORBIDDEN
   *  **Content:** `{"detail": "You do not have permission to perform this action."}`
+
+
+  OR
+  * **Code:** 406 NOT ACCEPTABLE
+  * **Content:** JSON detailing missing/wrong fields.
+
 
 
 ## Delete Profile
@@ -223,19 +299,21 @@ Get all the available comments
 
   * None: It should not fail under normal conditions
 
-## Show Comments
-Get all the available comments
+## Show Comment Detail
+Get a single comment
+
+* **Requires Authentication**
 
 
 * **URL**
-/comments/
+/comment/:comment_id
 
 * **Method**
   * GET
 
 * **URL Params**
 
-  * None
+  * comment_id: integer
 
 * **Data Params**
   * None
@@ -247,7 +325,6 @@ Get all the available comments
   * **Content:**  
                  
   ```json
-     [
       {
        "posted": "2019-02-20T21:49:23.276736Z",
        "title": "TestComment",
@@ -256,23 +333,20 @@ Get all the available comments
        "author_name": "TestUser6",
        "comment_id": 1
        }
-       {
-        "posted": "2019-02-20T21:59:26.487198Z",
-        "title": "",
-        "content": "Great comment",
-        "author_id": 2,
-        "author_name": "JohnUser",
-        "comment_id": 2
-       }  
-      ]
    ```
  
 * **Error Response:**
 
-  * None: It should not fail under normal conditions
+  *  **Code:** 401 UNAUTHORIZED
+  *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
+
+ OR
+
+  *  **Code:** 404 NOT FOUND
+  *  **Content:** `{ "detail": "Not found." }`
 
 
-## Show Comments
+## Post Comment
 Post a new comment.
 
 * **Requires Authentication**
@@ -291,9 +365,9 @@ Post a new comment.
   * 
 ```json
       {
-       "title": <str:title>(Optional),
-       "content": <str:content>,
-       "author_id": <int:user_id>,
+       "title":"<str:title>(Optional)",
+       "content":"<str:content>",
+       "author_id":"<int:user_id>",
        }
    ```
 
@@ -323,6 +397,153 @@ Post a new comment.
 
     * **Code:** 403 FORBIDDEN
     *  **Content:** `{"detail": "You do not have permission to perform this action."}`
+
+
+## Delete Comment
+Delete a comment.
+
+* **Requires Authentication**
+
+* **URL**
+/comments/
+
+* **Method**
+  * DELETE
+
+* **URL Params**
+
+  * None
+
+* **Data Params**
+  * 
+```json
+      {
+       "comment_id":"<int:comment_id>"
+       }
+   ```
+
+* **Success Response:**
+
+  * **Code:** 204 NO CONTENT
+
+  * **Content:**  
+                 
+    * None
+ 
+* **Error Response:**
+
+  *  **Code:** 401 UNAUTHORIZED
+  *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
+
+  OR
+
+    * **Code:** 403 FORBIDDEN
+    *  **Content:** `{"detail": "You do not have permission to perform this action."}`
+
+
+
+## Register User
+Register a new user.
+
+
+* **URL**
+/register/
+
+* **Method**
+  * POST
+
+* **URL Params**
+
+  * None
+
+* **Data Params**
+  
+```json
+      {
+       "username":"<str:user_name>",
+       "password":"<str:password>",
+       "email":"<str:email>",
+       "first_name":"<str:first_name>(optional)",
+       "last_name":"<str:last_name>(optional)"
+       }
+   ```
+
+* **Success Response:**
+
+  * **Code:** 201 CREATED
+
+  * **Content:**  
+                 
+  ```json
+      {
+       "username":"New User",
+       "email":"newemail@test.com",
+       "first_name":"Registered",
+       "last_name":"JustNow"
+       }
+   ```
+ 
+* **Error Response:**
+
+    * **Code:** 403 FORBIDDEN
+    *  **Content:** `{"detail": "You do not have permission to perform this action."}`
+
+OR
+    * **Code:** 406 NOT ACCEPTABLE
+    * **Content:** JSON detailing missing/wrong fields.
+
+
+## Register User
+Get authentication token for a user. It can also refresh a token.
+
+
+* **URL**
+/login/
+
+* **Method**
+  * POST
+
+* **URL Params**
+
+  * None
+
+* **Data Params**
+  
+```json
+      {
+       "username":"<str:user_name>",
+       "password":"<str:password>",
+       "grant_type":"password or refresh_token",
+       "refresh_token": "<str: refresh_token> (if grant_type is 'refresh_token')"
+       }
+   ```
+
+* **Success Response:**
+
+  * **Code:** 200 CREATED
+
+  * **Content:**  
+                 
+  ```json
+      {
+       "access_token":"ThisIsATokenString",
+       "expires_in":10000,
+       "token_type":"Bearer",
+       "scope":"read write groups",
+       "refresh_token":"ThisIsArefreshToken"
+       }
+   ```
+ 
+* **Error Response:**
+
+    * **Code:** 400 NOT ACCEPTABLE
+    * **Content:** `{
+    "detail": "Badly built request. Required fields: username, grant_type, password"
+}`
+
+
+
+
 
 
 
