@@ -4,7 +4,7 @@
 /profile/id/:id
 
 * **Method**
-* GET
+ * GET
 
 * **URL Params**
 
