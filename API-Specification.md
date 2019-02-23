@@ -8,7 +8,7 @@ GET
 
 * **URL Params**
 
-  *id: integer
+  * id: integer
 
 * **Data Params**
 None
