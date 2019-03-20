@@ -50,13 +50,13 @@ Get a list of all the existing profiles
 
 
 
-## Show Profile (using id)
+## Show Profile
 Get the profile information of the requested id. 
 
 * **Requires Authentication**
 
 * **URL**
-/profile/id/:id
+/profile/:id
 
 * **Method**
   * GET
@@ -205,7 +205,7 @@ Delete the selected profile. Requires authentication and ownership of the profil
   OR
 
     * **Code:** 403 FORBIDDEN
-    *  **Content:** `{"detail": "You do not have permission to perform this action."}`
+    * **Content:** `{"detail": "You do not have permission to perform this action."}`
 
 
 ## Show Comments
@@ -297,7 +297,7 @@ Get a single comment
   *  **Code:** 401 UNAUTHORIZED
   *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
 
- OR
+   OR
 
   *  **Code:** 404 NOT FOUND
   *  **Content:** `{ "detail": "Not found." }`
@@ -391,11 +391,9 @@ Delete a comment.
 
   *  **Code:** 401 UNAUTHORIZED
   *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
-
   OR
-
-    * **Code:** 403 FORBIDDEN
-    *  **Content:** `{"detail": "You do not have permission to perform this action."}`
+  * **Code:** 403 FORBIDDEN
+  *  **Content:** `{"detail": "You do not have permission to perform this action."}`
 
 
 
@@ -417,9 +415,9 @@ Register a new user.
   
 ```json
       {
-       "username":"<str:user_name>",
-       "password":"<str:password>",
-       "email":"<str:email>",
+       "username":"<str:user_name>(min length: 8, unique)",
+       "password":"<str:password>(min length: 8)",
+       "email":"<str:email>(unique, email format)",
        "first_name":"<str:first_name>(optional)",
        "last_name":"<str:last_name>(optional)"
        }
@@ -433,6 +431,7 @@ Register a new user.
                  
   ```json
       {
+       "id": 123,
        "username":"New User",
        "email":"newemail@test.com",
        "first_name":"Registered",
@@ -465,23 +464,44 @@ Get authentication token for a user. It can also refresh a token.
   * None
 
 * **Data Params**
-  
-```json
+  * **Grant Type: Password**
+      ```json
       {
        "username":"<str:user_name>",
        "password":"<str:password>",
-       "grant_type":"password or refresh_token",
-       "refresh_token": "<str: refresh_token> (if grant_type is 'refresh_token')"
+       "grant_type":"password",
        }
-   ```
+      ```
+   * **Grant Type: Refresh Token**
+     ```json
+      {
+       "grant_type":"password",
+       "refresh_token":"<refresh_token>",
+       }
+      ```
+
+  
 
 * **Success Response:**
 
   * **Code:** 200 CREATED
 
-  * **Content:**  
-                 
-  ```json
+  * **Content:** 
+
+    * **Grant Type: Password** 
+      
+       ```json
+       {
+       "access_token":"ThisIsATokenString",
+       "expires_in":10000,
+       "token_type":"Bearer",
+       "scope":"read write groups",
+       "refresh_token":"ThisIsArefreshToken",
+       "user_data": "{ object containing user data}",
+       }
+       ```
+    * **Grant Type: Refresh Token**
+     ```json
       {
        "access_token":"ThisIsATokenString",
        "expires_in":10000,
@@ -489,7 +509,9 @@ Get authentication token for a user. It can also refresh a token.
        "scope":"read write groups",
        "refresh_token":"ThisIsArefreshToken"
        }
-   ```
+      ```
+                 
+  
  
 * **Error Response:**
 
@@ -499,6 +521,65 @@ Get authentication token for a user. It can also refresh a token.
 }`
 
 
+## Username uniqueness validation
+Check if submitted username is unique and not in use 
+
+
+* **URL**
+/username/check?username=
+
+* **Method**
+  * GET
+
+* **URL Params**
+
+  * username: string
+
+* **Data Params**
+  * None
+
+* **Success Response:**
+
+  * **Code:** 200 SUCCESS
+
+  * **Content:**
+   
+  None
+ 
+* **Error Response:**
+
+  * **Code:** 406 NOT ACCEPTABLE 
+  *  **Content:** `{ detail : "Username already exists }`
+
+## Email uniqueness validation
+Check if submitted email is unique and not in use 
+
+
+* **URL**
+/email/check?email=
+
+* **Method**
+  * GET
+
+* **URL Params**
+
+  * username: string
+
+* **Data Params**
+  * None
+
+* **Success Response:**
+
+  * **Code:** 200 SUCCESS
+
+  * **Content:**
+   
+  None
+ 
+* **Error Response:**
+
+  * **Code:** 406 NOT ACCEPTABLE 
+  *  **Content:** `{ detail : "Email is already in use }`
 
 
 
