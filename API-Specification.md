@@ -95,49 +95,6 @@ Get the profile information of the requested id.
   *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
 
 
-## Show Profile (using username)
-Get the profile information that matches the requested username. 
-
-* **Requires Authentication**
-
-* **URL**
-/profile/:username
-
-* **Method**
-  * GET
-
-* **URL Params**
-
-  * username: string
-
-* **Data Params**
-  * None
-
-* **Success Response:**
-
-  * **Code:** 200 SUCCESS
-
-  * **Content:** 
-
-  ```json
-     { 
-     "id": 1, 
-     "username": "Good User",
-     "email": "nicemail@domain.com", 
-     "first_name": "John", 
-     "last_name": "Doe"  
-      }
-   ```
- 
-* **Error Response:**
-
-  * **Code:** 404 NOT FOUND 
-  *  **Content:** `{ detail : "Not Found" }`
-
-  OR
-
-  * **Code:** 401 UNAUTHORIZED
-  *  **Content:** `{ "detail": "Authentication credentials were not provided." }`
 
 ## Edit Profile
 Edit the requested profile in the `username` parameter.
