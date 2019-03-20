@@ -450,7 +450,7 @@ OR
     * **Content:** JSON detailing missing/wrong fields.
 
 
-## Register User
+## Authenticate User
 Get authentication token for a user. It can also refresh a token.
 
 
